@@ -23,10 +23,11 @@
                         <img src="{{ asset($image->image) }}" class="card-img-top" alt="Image">
 
                         <div class="card-body text-center">
-                            <a href="edit.html" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="{{ route('images.edit', $image->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
-                            <form action="" method="POST" class="d-inline">
-
+                            <form action="{{ route('images.destroy', $image->id) }}" method="POST" class="d-inline">
+                                @csrf
+                                @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">
                                     Delete
                                 </button>

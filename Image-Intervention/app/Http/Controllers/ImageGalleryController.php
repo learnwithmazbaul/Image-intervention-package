@@ -68,24 +68,52 @@ class ImageGalleryController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(ImageGallery $imageGallery)
+    public function edit(ImageGallery $image)
     {
-        //
+        return view('edit',compact('image'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, ImageGallery $imageGallery)
+    public function update(Request $request, ImageGallery $image)
     {
-        //
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        $file = $request->file('image');
+        $name = uniqid().'.'.$file->getClientOriginalExtension();
+        $uploadPath = public_path('uploads/');
+
+        if($file && $image->image && file_exists(public_path($image->image))){
+            unlink(public_path($image->image));
+        }
+
+        $img = Image::read($file)
+            ->resize(300, 300, function ($constraint){
+                $constraint->aspectRatio();
+            });
+
+        $img->save(public_path('uploads/'.$name));
+
+        $image->update([
+            'image' => "uploads/".$name
+        ]);
+
+        return redirect()->route('images.index')->with('success','Image uploaded successfully.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ImageGallery $imageGallery)
+    public function destroy(ImageGallery $image)
     {
-        //
+        if($image && file_exists(public_path($image->image))){
+            unlink(public_path($image->image));
+        }
+        $image->delete();
+
+        return redirect()->route('images.index')->with('success','Image deleted successfully.');
     }
 }
