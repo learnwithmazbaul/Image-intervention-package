@@ -22,28 +22,7 @@
 
     <!-- Main Content -->
     <main>
-        <div class="container py-5">
-
-            <h2 class="mb-4">Upload New Image</h2>
-
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    <li>Alert Error message</li>
-                </ul>
-            </div>
-
-            <form action="" method="POST" enctype="multipart/form-data">
-
-                <div class="mb-3">
-                    <label class="form-label">Select Image</label>
-                    <input type="file" class="form-control" name="image" required>
-                </div>
-
-                <button type="submit" class="btn btn-success">Upload</button>
-                <a href="index.html" class="btn btn-secondary">Back</a>
-            </form>
-
-        </div>
+        @yield('content')
     </main>
 
     <!-- Bootstrap JS -->
